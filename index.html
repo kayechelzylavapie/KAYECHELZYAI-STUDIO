@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ChelzyAI Studio — AI Creator Mastery System™</title>
+  <meta name="description" content="Premium beginner-to-income AI framework: scripts, prompts, digital products, and a simple selling system. Pay via GCash or PayPal, then submit proof of payment."/>
+  <style>
+    :root{
+      --bg:#070A12;
+      --panel:#0D1222;
+      --panel2:#0A1020;
+      --text:#EAF0FF;
+      --muted:#AAB4D6;
+      --line:rgba(255,255,255,.10);
+      --accent:#7C5CFF;
+      --accent2:#22C55E;
+      --danger:#FB7185;
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+      --radius:18px;
+      --max:1120px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--text);
+      background:
+        radial-gradient(900px 600px at 15% 10%, rgba(124,92,255,.24), transparent 60%),
+        radial-gradient(850px 520px at 85% 20%, rgba(34,197,94,.16), transparent 58%),
+        radial-gradient(900px 700px at 50% 95%, rgba(251,113,133,.10), transparent 60%),
+        var(--bg);
+      line-height:1.55;
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:22px}
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(12px);
+      background: linear-gradient(to bottom, rgba(7,10,18,.85), rgba(7,10,18,.35));
+      border-bottom:1px solid var(--line);
+    }
+    .navInner{
+      max-width:var(--max);
+      margin:0 auto;
+      padding:14px 22px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px;
+      font-weight:900; letter-spacing:-.01em;
+    }
+    .logo{
+      width:40px;height:40px;border-radius:14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 12px 36px rgba(124,92,255,.25);
+      flex:0 0 auto;
+    }
+    .brand small{display:block; font-weight:700; color:var(--muted); margin-top:2px}
+    .links{
+      display:flex; gap:16px; align-items:center;
+      color:var(--muted); font-size:14px;
+    }
+    .links a:hover{color:var(--text)}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:12px 16px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      font-weight:800;
+      cursor:pointer;
+      transition: transform .12s ease, border-color .12s ease, background .12s ease;
+      gap:10px;
+      white-space:nowrap;
+    }
+    .btn:hover{transform: translateY(-1px); border-color: rgba(255,255,255,.22)}
+    .btnPrimary{
+      border-color: transparent;
+      background: linear-gradient(135deg, rgba(124,92,255,1), rgba(34,197,94,.95));
+      box-shadow: 0 18px 50px rgba(124,92,255,.28);
+    }
+    .pill{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color:var(--muted);
+      font-size:13px;
+    }
+    .hero{
+      padding:26px 0 18px;
+      display:grid;
+      grid-template-columns: 1.18fr .82fr;
+      gap:16px;
+      align-items:stretch;
+    }
+    @media (max-width: 980px){
+      .hero{grid-template-columns:1fr}
+      .links{display:none}
+    }
+    h1{
+      font-size:44px;
+      line-height:1.05;
+      letter-spacing:-.03em;
+      margin:14px 0 10px;
+    }
+    @media (max-width:520px){h1{font-size:36px}}
+    .sub{
+      color:var(--muted);
+      font-size:16px;
+      max-width: 62ch;
+      margin:0 0 14px;
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      padding:16px;
+      box-shadow: var(--shadow);
+    }
+    .mini{
+      background: rgba(255,255,255,.03);
+      border:1px solid var(--line);
+      border-radius: 16px;
+      padding:14px;
+    }
+    .grid3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:12px;
+      margin-top:16px;
+    }
+    @media (max-width:980px){.grid3{grid-template-columns:1fr}}
+    .kicker{font-weight:900; margin:0 0 6px}
+    .muted{color:var(--muted); margin:0}
+    section{padding:18px 0}
+    .sectionTitle{
+      font-size:24px;
+      letter-spacing:-.02em;
+      margin:0 0 10px;
+    }
+    .twoCol{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    @media (max-width:980px){.twoCol{grid-template-columns:1fr}}
+    .list{display:flex; flex-direction:column; gap:10px; margin-top:10px}
+    .li{
+      display:flex; gap:10px; align-items:flex-start;
+      padding:12px;
+      border-radius: 14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+    }
+    .check{
+      width:22px;height:22px;border-radius:7px;
+      display:flex; align-items:center; justify-content:center;
+      background: rgba(34,197,94,.16);
+      border:1px solid rgba(34,197,94,.35);
+      flex:0 0 auto;
+      margin-top:2px;
+    }
+    .check svg{width:14px;height:14px}
+    .pricing{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:12px;
+      align-items:stretch;
+    }
+    @media (max-width:980px){.pricing{grid-template-columns:1fr}}
+    .priceCard{
+      border-radius: var(--radius);
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      padding:16px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .tag{
+      display:inline-flex;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color:var(--muted);
+      font-size:12px;
+      gap:8px;
+      align-items:center;
+    }
+    .highlight{
+      border-color: rgba(124,92,255,.55);
+      box-shadow: 0 18px 64px rgba(124,92,255,.22);
+    }
+    .bigPrice{font-size:34px; font-weight:950; margin:10px 0 4px}
+    .small{font-size:13px; color:var(--muted)}
+    .payGrid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+      margin-top:14px;
+    }
+    @media (max-width:680px){.payGrid{grid-template-columns:1fr}}
+    .payBox{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      border-radius: 16px;
+      padding:12px;
+    }
+    .qr{
+      width:100%;
+      aspect-ratio: 1/1;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.03);
+      object-fit: cover;
+      display:block;
+      margin-top:10px;
+    }
+    .hint{
+      font-size:12px;
+      color: var(--muted);
+      margin-top:10px;
+    }
+    details{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      border-radius:14px;
+      padding:12px;
+    }
+    details summary{cursor:pointer; font-weight:900; list-style:none}
+    details summary::-webkit-details-marker{display:none}
+    .footer{
+      padding:26px 0 60px;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+      font-size:13px;
+      margin-top:8px;
+    }
+    .toast{
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(13,18,34,.92);
+      border:1px solid var(--line);
+      padding:10px 12px;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      display:none;
+      z-index:99;
+      max-width: 92vw;
+      color: var(--text);
+      font-size: 13px;
+    }
+    .divider{height:1px;background:var(--line);margin:14px 0}
+  </style>
+</head>
+
+<body>
+  <div class="nav">
+    <div class="navInner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          ChelzyAI Studio
+          <small>AI Creator Mastery System™</small>
+        </div>
+      </div>
+      <div class="links">
+        <a href="#what">What You Get</a>
+        <a href="#modules">Modules</a>
+        <a href="#payment">Payment</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <a class="btn btnPrimary" href="#payment">Get Access</a>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <span class="pill">⚡ Beginner-friendly • No coding • Fast execution</span>
+        <h1>Turn AI into a real skill set—<span style="color:var(--danger)">not just hype.</span></h1>
+        <p class="sub">
+          A premium, step-by-step system for creating high-retention scripts, powerful prompt packs,
+          and a simple selling workflow. Built for creators who want clarity, speed, and results.
+        </p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn btnPrimary" href="#payment">🚀 Pay & Get Access</a>
+          <button class="btn" onclick="copyDM()">📩 Copy DM Promo</button>
+          <a class="btn" href="#modules">📚 View Modules</a>
+        </div>
+
+        <div class="grid3">
+          <div class="mini">
+            <p class="kicker">High-retention Scripts</p>
+            <p class="muted">Hooks, open loops, pattern interrupts, U-turns.</p>
+          </div>
+          <div class="mini">
+            <p class="kicker">Prompt Library</p>
+            <p class="muted">Copy-paste prompts for content, offers, and selling.</p>
+          </div>
+          <div class="mini">
+            <p class="kicker">Simple Selling System</p>
+            <p class="muted">Content → conversation → conversion.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="tag">✅ What you’ll walk away with</div>
+        <div class="list">
+          <div class="li">
+            <div class="check" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <div style="font-weight:900;">A repeatable content system</div>
+              <div class="muted" style="font-size:13px;">No more “what do I post?”</div>
+            </div>
+          </div>
+          <div class="li">
+            <div class="check" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <div style="font-weight:900;">Templates you can reuse daily</div>
+              <div class="muted" style="font-size:13px;">Scripts + prompts, plug-and-play.</div>
+            </div>
+          </div>
+          <div class="li">
+            <div class="check" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <div style="font-weight:900;">A clear path to selling</div>
+              <div class="muted" style="font-size:13px;">From content → offer → payment.</div>
+            </div>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div style="font-weight:950;">Quick CTA you can post today:</div>
+        <div class="muted" style="margin-top:6px;">
+          “Comment <b>AI</b> and I’ll send you the payment link + access steps.”
+        </div>
+      </div>
+    </div>
+
+    <section id="what">
+      <h2 class="sectionTitle">What you get inside</h2>
+      <div class="twoCol">
+        <div class="card">
+          <p class="kicker">✅ Systems + Templates</p>
+          <p class="muted">Structured so you can execute fast.</p>
+          <div class="list">
+            <div class="li"><div class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><b>Short-form script templates</b><div class="muted" style="font-size:13px">Hook → loop → payoff → CTA.</div></div></div>
+            <div class="li"><div class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><b>Offer builder framework</b><div class="muted" style="font-size:13px">Create a clear paid offer.</div></div></div>
+            <div class="li"><div class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><b>Comment-to-DM selling flow</b><div class="muted" style="font-size:13px">Simple conversion scripts.</div></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <p class="kicker">🎁 Prompt Library</p>
+          <p class="muted">Copy-paste prompts you’ll use repeatedly.</p>
+          <div class="list">
+            <div class="li"><div class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><b>Hooks, scripts, sales prompts</b><div class="muted" style="font-size:13px">Designed for outputs that convert.</div></div></div>
+            <div class="li"><div class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><b>Prompt framework (so you can expand)</b><div class="muted" style="font-size:13px">Role + goal + constraints + format.</div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="modules">
+      <h2 class="sectionTitle">Modules</h2>
+      <div class="twoCol">
+        <div class="card">
+          <p class="kicker">Module 1 — AI Foundations</p>
+          <p class="muted">Setup + prompt mastery (beginner-first).</p>
+          <div class="list">
+            <div class="li"><div class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2"/></svg></div><div>Prompt anatomy: role • goal • context • constraints • format</div></div>
+            <div class="li"><div class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2"/></svg></div><div>Consistency system: reliable outputs every time</div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <p class="kicker">Module 2 — Viral Script System</p>
+          <p class="muted">Hooks + open loops + retention pacing.</p>
+          <div class="list">
+            <div class="li"><div class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2"/></svg></div><div>Hook formats + U-turn structure</div></div>
+            <div class="li"><div class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2"/></svg></div><div>Template: hook → tension → payoff → CTA</div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <p class="kicker">Module 3 — Digital Product Creation</p>
+          <p class="muted">Prompt packs + packaging.</p>
+          <div class="list">
+            <div class="li"><div class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2"/></svg></div><div>Create your Prompt Pack (value-based prompts)</div></div>
+            <div class="li"><div class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2"/></svg></div><div>Pricing + offer tiers (starter/core/bundle)</div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <p class="kicker">Module 4 — Selling Without Followers</p>
+          <p class="muted">Conversation scripts + simple funnel.</p>
+          <div class="list">
+            <div class="li"><div class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2"/></svg></div><div>Objection handling (copy-paste scripts)</div></div>
+            <div class="li"><div class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2"/></svg></div><div>Comment-to-DM conversion flow</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="payment">
+      <h2 class="sectionTitle">Payment & Access</h2>
+
+      <div class="priceCard highlight">
+        <div class="tag">Most Popular</div>
+        <h3 style="margin:10px 0 0">AI Creator Mastery System™</h3>
+        <div class="bigPrice">₱1,999</div>
+        <div class="small">Pay via GCash or PayPal, then submit proof to get access.</div>
+
+        <div class="payGrid">
+          <div class="payBox">
+            <div style="font-weight:950;">Pay via GCash</div>
+            <div class="muted" style="font-size:13px;">Scan the QR below.</div>
+            <img id="gcashQR" class="qr" alt="GCash QR code" src="" />
+            <div id="gcashHint" class="hint"></div>
+          </div>
+
+          <div class="payBox">
+            <div style="font-weight:950;">Pay via PayPal</div>
+            <div class="muted" style="font-size:13px;">Scan the QR below.</div>
+            <img id="paypalQR" class="qr" alt="PayPal QR code" src="" />
+            <div id="paypalHint" class="hint"></div>
+          </div>
+        </div>
+
+        <a class="btn btnPrimary" style="width:100%; margin-top:14px"
+           href="https://docs.google.com/forms/d/e/1FAIpQLSe49xPA3wRCsRppP1DzDveL7dKKXRghdPNGrpxO0bKPgZA0ag/viewform"
+           target="_blank" rel="noopener">
+          ✅ Submit Proof of Payment (Required)
+        </a>
+
+        <div class="hint">
+          After you pay, submit the form above. Access is sent by email within <b>24 hours</b>.
+          <br/>We never ask for OTPs or passwords.
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2 class="sectionTitle">FAQ</h2>
+      <div class="twoCol">
+        <details open>
+          <summary>How do I get access after paying?</summary>
+          <div class="muted" style="margin-top:8px">
+            Pay using GCash or PayPal, then click <b>Submit Proof of Payment</b> and fill out the form.
+            You’ll receive access by email within 24 hours.
+          </div>
+        </details>
+        <details>
+          <summary>Do I need to be tech-savvy?</summary>
+          <div class="muted" style="margin-top:8px">No. Everything is beginner-first with templates and step-by-step guidance.</div>
+        </details>
+        <details>
+          <summary>Security note</summary>
+          <div class="muted" style="margin-top:8px">We never ask for OTPs, passwords, or remote access.</div>
+        </details>
+      </div>
+    </section>
+
+    <div class="footer">
+      <div style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+        <div>© <span id="yr"></span> ChelzyAI Studio</div>
+        <div style="display:flex; gap:12px;">
+          <a href="#payment">Payment</a>
+          <a href="#modules">Modules</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </div>
+      <p style="margin-top:10px;">Disclaimer: This is an education program. Results vary based on effort and execution.</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    document.getElementById("yr").textContent = new Date().getFullYear();
+
+    function toast(msg){
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(window.__t);
+      window.__t = setTimeout(()=>{ t.style.display="none"; }, 2600);
+    }
+
+    function copyDM(){
+      const msg = `Hey! If you want access to the AI Creator Mastery System, pay via GCash/PayPal on my site then submit proof of payment. Comment "AI" and I’ll send the link.`;
+      navigator.clipboard.writeText(msg).then(()=>toast("DM promo copied ✅"));
+    }
+
+    // ✅ Auto-detect your QR images in the repo root (no renaming required)
+    async function pickFirstExisting(candidates) {
+      for (const c of candidates) {
+        try {
+          const res = await fetch(c, { method: "GET", cache: "no-store" });
+          if (res.ok) return c;
+        } catch (e) {}
+      }
+      return null;
+    }
+
+    (async function initQR(){
+      const gcashEl = document.getElementById("gcashQR");
+      const paypalEl = document.getElementById("paypalQR");
+      const gcashHint = document.getElementById("gcashHint");
+      const paypalHint = document.getElementById("paypalHint");
+
+      // If your filenames are different, this still works for most common names.
+      // IMPORTANT: upload images to the same folder as index.html (repo root).
+      const gcashCandidates = [
+        "gcash.jpg","gcash.jpeg","gcash.png",
+        "GCASH.jpg","GCASH.png",
+        "gcash-qr.jpg","gcash-qr.png",
+        "kaye%20chelzy%20opimo.jpg","kaye%20chelzy%20opimo.png",
+        "kaye%20chelzy%20opimo%202.jpg","kaye%20chelzy%20opimo%202.png"
+      ];
+
+      const paypalCandidates = [
+        "paypal.jpg","paypal.jpeg","paypal.png",
+        "PAYPAL.jpg","PAYPAL.png",
+        "paypal-qr.jpg","paypal-qr.png",
+        "pay%20pal.jpg","pay%20pal.png",
+        "kaye%20chelzy%20opimo%20paypal.jpg","kaye%20chelzy%20opimo%20paypal.png"
+      ];
+
+      const gcashFile = await pickFirstExisting(gcashCandidates);
+      const paypalFile = await pickFirstExisting(paypalCandidates);
+
+      if (gcashFile) {
+        gcashEl.src = gcashFile;
+        gcashHint.textContent = "Tip: if the QR looks blurry, open the image in a new tab and zoom in before scanning.";
+      } else {
+        gcashEl.style.display = "none";
+        gcashHint.innerHTML = "GCash QR not found. Upload your GCash QR image to this repo (same folder as index.html).";
+      }
+
+      if (paypalFile) {
+        paypalEl.src = paypalFile;
+        paypalHint.textContent = "Tip: if the QR looks blurry, open the image in a new tab and zoom in before scanning.";
+      } else {
+        paypalEl.style.display = "none";
+        paypalHint.innerHTML = "PayPal QR not found. Upload your PayPal QR image to this repo (same folder as index.html).";
+      }
+    })();
+  </script>
+</body>
+</html>
